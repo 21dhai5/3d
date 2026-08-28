@@ -80,4 +80,61 @@ public sealed class SceneWorkspaceTests
 
         Assert.Contains("ID 重复", exception.Message);
     }
+
+    [Fact]
+    public void TransactionCommitsSeveralToolCallsAsOneUndoStep()
+    {
+        var gateway = new SceneToolGateway();
+        var workspace = new SceneWorkspace(SceneTemplates.CreateStarterScene(), gateway);
+
+        using (var transaction = workspace.BeginTransaction())
+        {
+            Assert.True(workspace.Apply([
+                new ToolCommand
+                {
+                    Tool = "material.apply",
+                    Target = "*",
+                    Color = "#202323",
+                },
+            ]).Success);
+            Assert.True(workspace.Apply([
+                new ToolCommand
+                {
+                    Tool = "scene.update",
+                    Name = "事务场景",
+                    ShowGrid = false,
+                },
+            ]).Success);
+            transaction.Commit();
+        }
+
+        Assert.Equal("事务场景", workspace.Current.Name);
+        Assert.False(workspace.Current.ShowGrid);
+        Assert.True(workspace.Undo());
+        Assert.Equal("弧线休闲椅", workspace.Current.Name);
+        Assert.True(workspace.Current.ShowGrid);
+        Assert.False(workspace.CanUndo);
+    }
+
+    [Fact]
+    public void UncommittedTransactionRestoresTheOriginalScene()
+    {
+        var gateway = new SceneToolGateway();
+        var workspace = new SceneWorkspace(SceneTemplates.CreateStarterScene(), gateway);
+
+        using (workspace.BeginTransaction())
+        {
+            Assert.True(workspace.Apply([
+                new ToolCommand
+                {
+                    Tool = "scene.replace_template",
+                    Template = "robot",
+                    Name = "不会提交的机器人",
+                },
+            ]).Success);
+        }
+
+        Assert.Equal("弧线休闲椅", workspace.Current.Name);
+        Assert.False(workspace.CanUndo);
+    }
 }

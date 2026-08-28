@@ -9,7 +9,8 @@ public sealed class MainViewModel : INotifyPropertyChanged
 {
     private bool isBusy;
     private string rendererStatus = "正在启动渲染器";
-    private string aiMode = "本地规划";
+    private string aiMode = "本地 MCP Agent";
+    private string mcpStatus = "正在启动 MCP 工具服务";
 
     public ObservableCollection<ChatMessage> Messages { get; } =
     [
@@ -36,6 +37,12 @@ public sealed class MainViewModel : INotifyPropertyChanged
     {
         get => aiMode;
         set => SetField(ref aiMode, value);
+    }
+
+    public string McpStatus
+    {
+        get => mcpStatus;
+        set => SetField(ref mcpStatus, value);
     }
 
     public event PropertyChangedEventHandler? PropertyChanged;

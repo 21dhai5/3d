@@ -1,0 +1,11 @@
+[mcp_servers.forma_ai]
+command = "dotnet"
+args = ["run", "--project", "FormaAI.McpServer/FormaAI.McpServer.csproj", "--no-launch-profile"]
+cwd = "."
+startup_timeout_sec = 45
+tool_timeout_sec = 90
+required = false
+default_tools_approval_mode = "writes"
+
+[mcp_servers.forma_ai.env]
+FORMA_AI_MCP_SOURCE = "codex"

@@ -1,36 +1,87 @@
 # Forma AI
 
-Forma AI 是一个面向 Windows 的 AI 3D 建模工作台。用户只需要查看整体模型并用自然语言描述修改，其余几何、材质、场景和导出操作由 AI 规划为受约束的工具命令后执行。
+Forma AI 是一个面向 Windows 的 Agent 驱动 3D 建模工作台。用户只需要描述目标并查看整体模型；Codex 或应用内 Agent 通过标准 MCP 工具完成建模、材质、场景和导出操作。
 
-## 已实现能力
+## 架构
+
+```mermaid
+flowchart LR
+    U[用户] <--> A[Codex / 应用内 Agent]
+    A --> M[MCP Client]
+    M <--> S[Forma AI stdio MCP Server]
+    S --> T[建模 / 材质 / 场景 / 导出工具]
+    T <--> W[WinUI 场景执行器]
+    W --> R[Three.js 渲染与 GLB 导出]
+```
+
+这条链路在代码中是实际边界，不是概念映射：
+
+1. `FormaAI`：WinUI 3 总览窗口、应用内 Agent、官方 MCP Client、场景执行和 Three.js 桥接。
+2. `FormaAI.McpServer`：基于官方 C# SDK 的独立 stdio MCP Server，可由 Codex 或 WinUI 启动。
+3. `FormaAI.Core`：共享场景模型、工具白名单、参数校验和事务历史。
+4. `.agents/skills`：Codex 可发现的建模、材质、场景和导出 Agent Skills。
+5. `.codex/config.toml`：项目级 `forma_ai` MCP Server 配置。
+
+MCP Server 和 Windows 应用通过仅限当前 Windows 用户访问的命名管道连接。Codex 调用工具后，正在运行的模型窗口会实时更新。
+
+## MCP 工具
+
+建模：
+
+- `modeling_build_scene`：一次原子构建完整组合模型。
+- `modeling_generate_template`：生成椅子、桌子、台灯或机器人模板。
+- `modeling_add_primitive`、`modeling_update`、`modeling_remove`。
+
+材质：
+
+- `material_apply`：设置颜色、金属度和粗糙度。
+
+场景：
+
+- `scene_get`、`scene_clear`、`scene_update`、`scene_fit_view`。
+
+导出：
+
+- `export_glb`：导出 glTF 2.0 二进制模型。
+- `export_scene_json`：导出可继续编辑的 Forma AI 场景。
+
+所有写操作都经过白名单、范围和完整场景校验。应用内一次 Agent 运行是一个事务，任何工具失败都会回滚，成功后只占一个撤销步骤。外部 Codex 构建复杂模型时应优先使用 `modeling_build_scene`，它也会整批校验并原子提交。
+
+## 使用 Codex 建模
+
+1. 启动 `FormaAI.exe` 并保持模型窗口打开。
+2. 在本仓库中重新打开 Codex 任务，使项目级 MCP 和 Skills 生效。
+3. 直接描述需求，例如：
+
+```text
+在 Forma AI 中做一盏工业风台灯。底座为深灰金属圆柱，灯杆向上，灯罩为黄色锥台感组合，完成后完整显示。
+```
+
+Codex 会先读取当前场景，再调用 `forma_ai` MCP 工具。首次写操作是否需要确认由 Codex 的 MCP 审批设置决定。
+
+也可以直接在 Forma AI 左侧输入自然语言。离线模式使用本地 Agent，但仍通过 MCP Client/Server 执行；启用外部 AI 后，模型必须支持 Chat Completions 兼容的 function calling。
+
+## 应用能力
 
 - WinUI 3 原生桌面应用，支持深色、浅色、高对比度和宽窄窗口布局。
-- Three.js 离线 3D 总览，可旋转、缩放、双击或点击“完整显示”重新构图。
-- 中文本地规划器，无网络和 API Key 时也可生成椅子、桌子、台灯、机器人和基础几何体。
-- 可连接 OpenAI Chat Completions 兼容接口，让外部模型规划更复杂的生成与编辑命令。
-- 所有 AI 命令先在场景副本中校验，整批成功后才替换当前模型，避免部分修改。
-- 支持 AI 修改历史的撤销与重做、场景 JSON 打开/保存以及 glTF 2.0 GLB 导出。
+- Three.js 离线 3D 总览，可旋转、缩放和自动完整构图。
+- 支持基础体组合、PBR 颜色/金属度/粗糙度、场景背景和网格。
+- 撤销/重做、场景 JSON 打开/保存、GLB 导出。
 - API Key 只保留在当前进程，不写入磁盘。
+- x86、x64 和 ARM64 发布目标；MCP Server 随发布版自包含分发。
 
-## 架构映射
-
-参考图中的各层在项目内对应为：
-
-1. 用户交互层：`Views/MainPage.xaml`，负责模型总览、自然语言输入和结果反馈。
-2. AI 编排层：`LocalPromptPlanner` 与 `CompatibleAiPlanner`，负责把意图转换为结构化工具命令。
-3. 工具通信层：`SceneToolGateway`，提供建模、材质和场景工具的白名单、参数校验和事务执行。
-4. 执行与渲染层：`SceneWorkspace`、`RendererBridge` 和本地 Three.js 渲染器。
-
-AI 不会直接执行脚本或任意文件操作。允许的工具只有 `scene.replace_template`、`scene.clear`、`scene.update`、`model.add`、`model.update`、`model.remove` 和 `material.apply`。
+当前几何核心是 `box`、`sphere`、`cylinder`、`cone` 和 `torus` 的组合，不是 Blender 或 CAD/B-Rep 内核。自由曲面、雕刻、STEP、OBJ 和 STL 尚未实现，界面和 Skills 不会把这些能力伪装成已经可用。
 
 ## 构建与运行
 
-需要 Windows 10 1809 或更高版本、.NET 9 SDK、Visual Studio 的 WinUI C# 工作负载和 WebView2 Runtime。
+需要 Windows 10 1809 或更高版本、.NET 9 SDK、WinUI C# 构建环境和 WebView2 Runtime。当前项目采用 unpackaged 模式，便于直接运行 `.exe`。
 
 ```powershell
 dotnet build .\FormaAI\FormaAI.csproj -p:Platform=x64
 & .\FormaAI\bin\x64\Debug\net9.0-windows10.0.19041.0\win-x64\FormaAI.exe
 ```
+
+构建会把可运行 MCP Server 放入应用输出的 `McpServer` 子目录。
 
 运行测试：
 
@@ -38,32 +89,21 @@ dotnet build .\FormaAI\FormaAI.csproj -p:Platform=x64
 dotnet test .\FormaAI.Tests\FormaAI.Tests.csproj -p:Platform=x64
 ```
 
-生成并运行不依赖本机 .NET 安装的 x64 发布版：
+生成自包含 x64 发布版：
 
 ```powershell
 dotnet publish .\FormaAI\FormaAI.csproj -c Release -p:Platform=x64 -p:PublishProfile=win-x64
 & .\FormaAI\bin\Release\net9.0-windows10.0.19041.0\win-x64\publish\FormaAI.exe
 ```
 
-分发时需要保留 `publish` 目录内的全部文件。目标电脑仍需安装 WebView2 Runtime；Windows 10/11 通常已经包含。
+分发时保留整个 `publish` 目录。目标电脑仍需 WebView2 Runtime，Windows 10/11 通常已包含。
 
-## 连接外部 AI
+## 外部 AI 设置
 
 在应用右上角打开“设置”，启用外部 AI 服务并填写：
 
-- 兼容接口地址，例如 `http://localhost:11434/v1/chat/completions`。
-- 模型名称，例如本地服务中的模型标识。
-- API Key。仅本次运行使用，本地无需认证的服务可以留空。
+- 支持 function calling 的 Chat Completions 兼容接口地址。
+- 模型名称。
+- API Key；仅本次运行使用，本地无需认证的服务可以留空。
 
-也可以在启动应用前设置 `FORMA_AI_API_KEY` 环境变量。接口地址、模型名称和启用状态保存在 `%LOCALAPPDATA%\FormaAI\settings.json`，其中不包含 API Key。
-
-## 使用方式
-
-直接输入类似指令：
-
-- `生成一盏现代工作台灯`
-- `把整体材质改成哑光黑色`
-- `生成一个机器人，整体放大一点，隐藏网格`
-- `添加一个金属球体`
-
-本地规划器适合常见明确指令；连接外部 AI 后可处理更自由的组合描述。当前几何核心以可组合基础体为主，复杂曲面与工程级 B-Rep/STEP 可在现有工具协议上继续扩展。
+也可以在启动前设置 `FORMA_AI_API_KEY`。接口地址、模型名称和启用状态保存在 `%LOCALAPPDATA%\FormaAI\settings.json`，其中不包含 API Key。

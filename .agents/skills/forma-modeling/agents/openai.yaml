@@ -1,0 +1,10 @@
+interface:
+  display_name: "Forma 建模"
+  short_description: "通过 MCP 生成和修改 Forma AI 三维模型"
+  default_prompt: "在已打开的 Forma AI 中生成或修改这个三维模型。"
+
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "forma_ai"
+      description: "Forma AI Windows 3D modeling MCP server"

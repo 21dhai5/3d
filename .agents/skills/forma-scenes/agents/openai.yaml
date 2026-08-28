@@ -1,0 +1,10 @@
+interface:
+  display_name: "Forma 场景"
+  short_description: "通过 MCP 读取和组织 Forma AI 场景"
+  default_prompt: "读取并调整当前 Forma AI 场景。"
+
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "forma_ai"
+      description: "Forma AI scene MCP tools"

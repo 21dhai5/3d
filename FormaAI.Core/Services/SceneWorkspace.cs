@@ -17,6 +17,8 @@ public sealed class SceneWorkspace
     private readonly SceneToolGateway gateway;
     private readonly List<SceneDocument> undoHistory = [];
     private readonly List<SceneDocument> redoHistory = [];
+    private SceneDocument? transactionStart;
+    private bool transactionChanged;
 
     public SceneWorkspace(SceneDocument initialScene, SceneToolGateway gateway)
     {
@@ -33,6 +35,8 @@ public sealed class SceneWorkspace
 
     public bool CanRedo => redoHistory.Count > 0;
 
+    public bool HasActiveTransaction => transactionStart is not null;
+
     public ToolExecutionResult Apply(IReadOnlyList<ToolCommand> commands)
     {
         var result = gateway.ExecuteBatch(Current, commands);
@@ -41,16 +45,37 @@ public sealed class SceneWorkspace
             return result;
         }
 
-        // A successful AI batch becomes one undo step, regardless of its tool count.
-        Push(undoHistory, Current.Clone());
-        redoHistory.Clear();
+        if (transactionStart is null)
+        {
+            // A successful AI batch becomes one undo step, regardless of its tool count.
+            Push(undoHistory, Current.Clone());
+            redoHistory.Clear();
+        }
+        else
+        {
+            transactionChanged = true;
+        }
+
         Current = result.Scene;
         SceneChanged?.Invoke(this, EventArgs.Empty);
         return result;
     }
 
+    public SceneTransaction BeginTransaction()
+    {
+        if (transactionStart is not null)
+        {
+            throw new InvalidOperationException("场景事务不能嵌套。");
+        }
+
+        transactionStart = Current.Clone();
+        transactionChanged = false;
+        return new SceneTransaction(this);
+    }
+
     public void Replace(SceneDocument scene, bool recordHistory = true)
     {
+        EnsureNoTransaction();
         gateway.ValidateScene(scene);
         if (recordHistory)
         {
@@ -64,6 +89,7 @@ public sealed class SceneWorkspace
 
     public bool Undo()
     {
+        EnsureNoTransaction();
         if (!CanUndo)
         {
             return false;
@@ -77,6 +103,7 @@ public sealed class SceneWorkspace
 
     public bool Redo()
     {
+        EnsureNoTransaction();
         if (!CanRedo)
         {
             return false;
@@ -113,5 +140,87 @@ public sealed class SceneWorkspace
         var scene = history[index];
         history.RemoveAt(index);
         return scene;
+    }
+
+    private void CommitTransaction()
+    {
+        if (transactionStart is null)
+        {
+            return;
+        }
+
+        if (transactionChanged)
+        {
+            Push(undoHistory, transactionStart);
+            redoHistory.Clear();
+        }
+
+        transactionStart = null;
+        transactionChanged = false;
+    }
+
+    private void RollbackTransaction()
+    {
+        if (transactionStart is null)
+        {
+            return;
+        }
+
+        var restore = transactionStart;
+        var changed = transactionChanged;
+        transactionStart = null;
+        transactionChanged = false;
+        if (!changed)
+        {
+            return;
+        }
+
+        Current = restore;
+        SceneChanged?.Invoke(this, EventArgs.Empty);
+    }
+
+    private void EnsureNoTransaction()
+    {
+        if (transactionStart is not null)
+        {
+            throw new InvalidOperationException("AI 正在修改场景，请稍后再试。");
+        }
+    }
+
+    public sealed class SceneTransaction : IDisposable
+    {
+        private SceneWorkspace? workspace;
+        private bool committed;
+
+        internal SceneTransaction(SceneWorkspace workspace)
+        {
+            this.workspace = workspace;
+        }
+
+        public void Commit()
+        {
+            if (workspace is null)
+            {
+                throw new ObjectDisposedException(nameof(SceneTransaction));
+            }
+
+            workspace.CommitTransaction();
+            committed = true;
+        }
+
+        public void Dispose()
+        {
+            if (workspace is null)
+            {
+                return;
+            }
+
+            if (!committed)
+            {
+                workspace.RollbackTransaction();
+            }
+
+            workspace = null;
+        }
     }
 }

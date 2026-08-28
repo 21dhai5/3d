@@ -2,7 +2,7 @@ using FormaAI.Models;
 
 namespace FormaAI.Services;
 
-public sealed class LocalPromptPlanner : IAiPlanner
+public sealed class LocalPromptPlanner
 {
     private static readonly (string Word, string Hex)[] ColorWords =
     [

@@ -1,0 +1,10 @@
+interface:
+  display_name: "Forma 导出"
+  short_description: "通过 MCP 导出 GLB 或可编辑场景 JSON"
+  default_prompt: "导出当前 Forma AI 模型。"
+
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "forma_ai"
+      description: "Forma AI export MCP tools"

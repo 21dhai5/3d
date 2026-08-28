@@ -19,8 +19,11 @@ public sealed partial class MainPage : Page
     private readonly SettingsStore settingsStore = new();
     private readonly HttpClient httpClient = new() { Timeout = TimeSpan.FromSeconds(90) };
     private readonly SceneWorkspace workspace;
+    private readonly string appMcpSource = $"app-{Guid.NewGuid():N}";
 
     private RendererBridge? rendererBridge;
+    private SceneMcpHost? mcpHost;
+    private FormaMcpClient? mcpClient;
     private AiServiceSettings aiSettings = new();
     private CancellationTokenSource? promptCancellation;
     private string apiKey = Environment.GetEnvironmentVariable("FORMA_AI_API_KEY") ?? string.Empty;
@@ -63,6 +66,17 @@ public sealed partial class MainPage : Page
             await rendererBridge.InitializeAsync();
             await rendererBridge.SetThemeAsync(GetRendererTheme());
             await rendererBridge.SetSceneAsync(workspace.Current, true);
+
+            // The pipe host makes this live window the execution target for app and external Codex MCP clients.
+            mcpHost = new SceneMcpHost(
+                DispatcherQueue,
+                workspace,
+                () => rendererBridge,
+                shouldFit => fitNextScene = shouldFit,
+                appMcpSource);
+            mcpHost.Failed += OnMcpHostFailed;
+            mcpHost.Start();
+            ViewModel.McpStatus = "MCP 工具服务已就绪";
         }
         catch (Exception exception)
         {
@@ -71,11 +85,24 @@ public sealed partial class MainPage : Page
         }
     }
 
-    private void OnPageUnloaded(object sender, RoutedEventArgs args)
+    private async void OnPageUnloaded(object sender, RoutedEventArgs args)
     {
         promptCancellation?.Cancel();
         promptCancellation?.Dispose();
         promptCancellation = null;
+
+        if (mcpClient is not null)
+        {
+            await mcpClient.DisposeAsync();
+            mcpClient = null;
+        }
+
+        if (mcpHost is not null)
+        {
+            mcpHost.Failed -= OnMcpHostFailed;
+            await mcpHost.DisposeAsync();
+            mcpHost = null;
+        }
 
         if (rendererBridge is not null)
         {
@@ -139,29 +166,14 @@ public sealed partial class MainPage : Page
 
         try
         {
-            var plan = await CreatePlanAsync(prompt, promptCancellation.Token);
-            if (plan.Commands.Count == 0)
-            {
-                ViewModel.Messages.Add(new ChatMessage { Sender = "Forma AI", Body = plan.Message });
-                return;
-            }
-
-            // Structural changes request a fresh camera fit; material-only edits preserve the user's view.
-            fitNextScene = plan.Commands.Any(command => command.Tool is
-                "scene.replace_template" or "scene.clear" or "model.add" or "model.remove");
-            var execution = workspace.Apply(plan.Commands);
-            if (!execution.Success)
-            {
-                throw new InvalidOperationException(execution.Error);
-            }
-
-            var activityText = execution.Activities.Count == 0
+            var result = await RunAgentAsync(prompt, promptCancellation.Token);
+            var activityText = result.Activities.Count == 0
                 ? string.Empty
-                : $"\n\n已完成：{string.Join("；", execution.Activities)}";
+                : $"\n\n已完成：{string.Join("；", result.Activities)}";
             ViewModel.Messages.Add(new ChatMessage
             {
                 Sender = "Forma AI",
-                Body = $"{plan.Message}{activityText}",
+                Body = $"{result.Message}{activityText}",
             });
         }
         catch (OperationCanceledException)
@@ -184,23 +196,58 @@ public sealed partial class MainPage : Page
         }
     }
 
-    private async Task<PlanningResult> CreatePlanAsync(string prompt, CancellationToken cancellationToken)
+    private async Task<AgentRunResult> RunAgentAsync(string prompt, CancellationToken cancellationToken)
     {
+        var client = await EnsureMcpClientAsync(cancellationToken);
         if (!aiSettings.Enabled)
         {
-            return await localPlanner.PlanAsync(prompt, workspace.Current, cancellationToken);
+            var localAgent = new LocalMcpAgent(localPlanner, client, () => workspace.Current.Clone());
+            return await RunTransactionAsync(localAgent, prompt, cancellationToken);
         }
 
         try
         {
-            var remotePlanner = new CompatibleAiPlanner(httpClient, aiSettings, apiKey);
-            return await remotePlanner.PlanAsync(prompt, workspace.Current, cancellationToken);
+            var remoteAgent = new CompatibleMcpAgent(httpClient, aiSettings, apiKey, client);
+            return await RunTransactionAsync(remoteAgent, prompt, cancellationToken);
         }
         catch (Exception exception) when (exception is not OperationCanceledException)
         {
-            // A service outage should not block the local modeling workflow.
-            ShowStatus($"外部 AI 暂不可用，已切换本地规划：{exception.Message}", InfoBarSeverity.Warning);
-            return await localPlanner.PlanAsync(prompt, workspace.Current, cancellationToken);
+            // A failed remote run is rolled back before the offline MCP Agent starts a fresh transaction.
+            ShowStatus($"外部 AI 暂不可用，已切换本地 MCP Agent：{exception.Message}", InfoBarSeverity.Warning);
+            var localAgent = new LocalMcpAgent(localPlanner, client, () => workspace.Current.Clone());
+            return await RunTransactionAsync(localAgent, prompt, cancellationToken);
+        }
+    }
+
+    private async Task<AgentRunResult> RunTransactionAsync(
+        IAiAgent agent,
+        string prompt,
+        CancellationToken cancellationToken)
+    {
+        using var transaction = workspace.BeginTransaction();
+        var result = await agent.RunAsync(prompt, cancellationToken);
+        transaction.Commit();
+        return result;
+    }
+
+    private async Task<FormaMcpClient> EnsureMcpClientAsync(CancellationToken cancellationToken)
+    {
+        if (mcpClient is not null)
+        {
+            return mcpClient;
+        }
+
+        ViewModel.McpStatus = "正在连接 MCP Server";
+        try
+        {
+            mcpClient = await FormaMcpClient.CreateAsync(appMcpSource, cancellationToken);
+            ViewModel.McpStatus = $"MCP 已连接 · {mcpClient.Tools.Count} 个工具";
+            return mcpClient;
+        }
+        catch
+        {
+            ViewModel.McpStatus = "MCP 连接失败";
+            throw;
         }
     }
 
@@ -438,6 +485,15 @@ public sealed partial class MainPage : Page
         });
     }
 
+    private void OnMcpHostFailed(object? sender, string message)
+    {
+        DispatcherQueue.TryEnqueue(() =>
+        {
+            ViewModel.McpStatus = "MCP 工具服务异常";
+            ShowStatus(message, InfoBarSeverity.Error);
+        });
+    }
+
     private async void OnActualThemeChanged(FrameworkElement sender, object args)
     {
         if (rendererBridge is not null)
@@ -460,6 +516,7 @@ public sealed partial class MainPage : Page
     private void SetBusy(bool isBusy)
     {
         ViewModel.IsBusy = isBusy;
+        WorkspaceCommandBar.IsEnabled = !isBusy;
         SendButton.IsEnabled = !isBusy;
         PromptBox.IsEnabled = !isBusy;
     }
@@ -529,8 +586,8 @@ public sealed partial class MainPage : Page
     private void UpdateAiMode()
     {
         ViewModel.AiMode = aiSettings.Enabled
-            ? $"外部 AI · {aiSettings.Model}"
-            : "本地规划";
+            ? $"外部 AI Agent · {aiSettings.Model} · MCP"
+            : "本地 MCP Agent";
     }
 
     private void ShowStatus(string message, InfoBarSeverity severity)

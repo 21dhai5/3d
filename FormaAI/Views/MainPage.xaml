@@ -370,7 +370,7 @@
             <TextBlock
                 Grid.Column="2"
                 Style="{StaticResource MetaTextStyle}"
-                Text="AI 工具事务已启用" />
+                Text="{x:Bind ViewModel.McpStatus, Mode=OneWay}" />
         </Grid>
     </Grid>
 </Page>

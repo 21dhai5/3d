@@ -52,9 +52,44 @@
         <PackageReference Include="Microsoft.WindowsAppSDK" Version="1.*" />
         <PackageReference Include="Microsoft.Web.WebView2" Version="1.*" />
         <PackageReference Include="Microsoft.Windows.SDK.BuildTools" Version="10.*" />
+        <PackageReference Include="ModelContextProtocol.Core" Version="2.2.0" />
 
         <Manifest Include="$(ApplicationManifest)" />
     </ItemGroup>
+
+    <ItemGroup>
+        <ProjectReference Include="..\FormaAI.Core\FormaAI.Core.csproj" />
+    </ItemGroup>
+
+    <PropertyGroup>
+        <FormaMcpServerProject>$(MSBuildProjectDirectory)\..\FormaAI.McpServer\FormaAI.McpServer.csproj</FormaMcpServerProject>
+    </PropertyGroup>
+
+    <Target
+        Name="PublishMcpServerForBuild"
+        AfterTargets="Build"
+        Condition="'$(DesignTimeBuild)' != 'true' and '$(BuildingProject)' != 'false'">
+        <!-- Keep a runnable MCP stdio server beside every local WinUI build. -->
+        <MSBuild
+            Projects="$(FormaMcpServerProject)"
+            Targets="Restore;Publish"
+            BuildInParallel="false"
+            RemoveProperties="PublishProfile"
+            Properties="Configuration=$(Configuration);RuntimeIdentifier=$(RuntimeIdentifier);SelfContained=false;PublishReadyToRun=false;PublishDir=$(MSBuildProjectDirectory)\$(OutDir)McpServer\" />
+    </Target>
+
+    <Target
+        Name="PublishMcpServerForDistribution"
+        AfterTargets="Publish"
+        Condition="'$(DesignTimeBuild)' != 'true'">
+        <!-- The distributed helper is self-contained for the same Windows architecture as the UI. -->
+        <MSBuild
+            Projects="$(FormaMcpServerProject)"
+            Targets="Restore;Publish"
+            BuildInParallel="false"
+            RemoveProperties="PublishProfile"
+            Properties="Configuration=$(Configuration);RuntimeIdentifier=$(RuntimeIdentifier);SelfContained=true;PublishSingleFile=false;PublishReadyToRun=$(PublishReadyToRun);PublishTrimmed=false;PublishDir=$(MSBuildProjectDirectory)\$(PublishDir)McpServer\" />
+    </Target>
 
     <!--
         Defining the "Msix" ProjectCapability here allows the Single-project MSIX Packaging
