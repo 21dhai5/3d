@@ -1,0 +1,10 @@
+{
+  "profiles": {
+    "FormaAI (Package)": {
+      "commandName": "MsixPackage"
+    },
+    "FormaAI (Unpackaged)": {
+      "commandName": "Project"
+    }
+  }
+}
