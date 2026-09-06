@@ -1,0 +1,1308 @@
+﻿{
+  "version": 1,
+  "name": "星糖兔·可交付静态角色",
+  "background": "studio",
+  "showGrid": true,
+  "parts": [
+    {
+      "id": "body",
+      "name": "身体",
+      "primitive": "sphere",
+      "position": {
+        "x": 0,
+        "y": 2.55,
+        "z": 0
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 2.8,
+        "y": 3.4,
+        "z": 2.35
+      },
+      "material": {
+        "color": "#FFF3EA",
+        "metalness": 0,
+        "roughness": 0.78
+      },
+      "visible": true
+    },
+    {
+      "id": "belly",
+      "name": "奶油肚皮",
+      "primitive": "sphere",
+      "position": {
+        "x": 0,
+        "y": 2.45,
+        "z": -1.05
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 1.8,
+        "y": 2.25,
+        "z": 0.5
+      },
+      "material": {
+        "color": "#FFF9F7",
+        "metalness": 0,
+        "roughness": 0.82
+      },
+      "visible": true
+    },
+    {
+      "id": "head",
+      "name": "大脑袋",
+      "primitive": "sphere",
+      "position": {
+        "x": 0,
+        "y": 5.5,
+        "z": 0
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 4.2,
+        "y": 3.7,
+        "z": 3.55
+      },
+      "material": {
+        "color": "#FFF3EA",
+        "metalness": 0,
+        "roughness": 0.74
+      },
+      "visible": true
+    },
+    {
+      "id": "left-ear",
+      "name": "左长耳",
+      "primitive": "sphere",
+      "position": {
+        "x": -1.15,
+        "y": 8.45,
+        "z": 0.1
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 10
+      },
+      "scale": {
+        "x": 1.35,
+        "y": 3.5,
+        "z": 1.25
+      },
+      "material": {
+        "color": "#FFF3EA",
+        "metalness": 0,
+        "roughness": 0.76
+      },
+      "visible": true
+    },
+    {
+      "id": "right-ear",
+      "name": "右长耳",
+      "primitive": "sphere",
+      "position": {
+        "x": 1.15,
+        "y": 8.45,
+        "z": 0.1
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": -10
+      },
+      "scale": {
+        "x": 1.35,
+        "y": 3.5,
+        "z": 1.25
+      },
+      "material": {
+        "color": "#FFF3EA",
+        "metalness": 0,
+        "roughness": 0.76
+      },
+      "visible": true
+    },
+    {
+      "id": "left-inner-ear",
+      "name": "左耳心",
+      "primitive": "sphere",
+      "position": {
+        "x": -1.15,
+        "y": 8.43,
+        "z": -0.58
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 10
+      },
+      "scale": {
+        "x": 0.65,
+        "y": 2.6,
+        "z": 0.35
+      },
+      "material": {
+        "color": "#F7A9BE",
+        "metalness": 0,
+        "roughness": 0.72
+      },
+      "visible": true
+    },
+    {
+      "id": "right-inner-ear",
+      "name": "右耳心",
+      "primitive": "sphere",
+      "position": {
+        "x": 1.15,
+        "y": 8.43,
+        "z": -0.58
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": -10
+      },
+      "scale": {
+        "x": 0.65,
+        "y": 2.6,
+        "z": 0.35
+      },
+      "material": {
+        "color": "#F7A9BE",
+        "metalness": 0,
+        "roughness": 0.72
+      },
+      "visible": true
+    },
+    {
+      "id": "left-eye",
+      "name": "左眼",
+      "primitive": "sphere",
+      "position": {
+        "x": -1,
+        "y": 5.8,
+        "z": -1.55
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 0.78,
+        "y": 1,
+        "z": 0.42
+      },
+      "material": {
+        "color": "#49313E",
+        "metalness": 0.05,
+        "roughness": 0.18
+      },
+      "visible": true
+    },
+    {
+      "id": "right-eye",
+      "name": "右眼",
+      "primitive": "sphere",
+      "position": {
+        "x": 1,
+        "y": 5.8,
+        "z": -1.55
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 0.78,
+        "y": 1,
+        "z": 0.42
+      },
+      "material": {
+        "color": "#49313E",
+        "metalness": 0.05,
+        "roughness": 0.18
+      },
+      "visible": true
+    },
+    {
+      "id": "left-eye-shine",
+      "name": "左眼高光",
+      "primitive": "sphere",
+      "position": {
+        "x": -1.14,
+        "y": 6.08,
+        "z": -1.79
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 0.22,
+        "y": 0.28,
+        "z": 0.16
+      },
+      "material": {
+        "color": "#FFFFFF",
+        "metalness": 0,
+        "roughness": 0.12
+      },
+      "visible": true
+    },
+    {
+      "id": "right-eye-shine",
+      "name": "右眼高光",
+      "primitive": "sphere",
+      "position": {
+        "x": 0.86,
+        "y": 6.08,
+        "z": -1.79
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 0.22,
+        "y": 0.28,
+        "z": 0.16
+      },
+      "material": {
+        "color": "#FFFFFF",
+        "metalness": 0,
+        "roughness": 0.12
+      },
+      "visible": true
+    },
+    {
+      "id": "nose",
+      "name": "小鼻子",
+      "primitive": "sphere",
+      "position": {
+        "x": 0,
+        "y": 5.05,
+        "z": -1.72
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 0.36,
+        "y": 0.3,
+        "z": 0.24
+      },
+      "material": {
+        "color": "#E8799A",
+        "metalness": 0,
+        "roughness": 0.42
+      },
+      "visible": true
+    },
+    {
+      "id": "mouth",
+      "name": "小嘴",
+      "primitive": "sphere",
+      "position": {
+        "x": 0,
+        "y": 4.7,
+        "z": -1.5
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 0.28,
+        "y": 0.18,
+        "z": 0.16
+      },
+      "material": {
+        "color": "#7A4055",
+        "metalness": 0,
+        "roughness": 0.48
+      },
+      "visible": true
+    },
+    {
+      "id": "left-cheek",
+      "name": "左腮红",
+      "primitive": "sphere",
+      "position": {
+        "x": -1.6,
+        "y": 5.02,
+        "z": -1.25
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": -6
+      },
+      "scale": {
+        "x": 0.72,
+        "y": 0.4,
+        "z": 0.24
+      },
+      "material": {
+        "color": "#F59AB5",
+        "metalness": 0,
+        "roughness": 0.64
+      },
+      "visible": true
+    },
+    {
+      "id": "right-cheek",
+      "name": "右腮红",
+      "primitive": "sphere",
+      "position": {
+        "x": 1.6,
+        "y": 5.02,
+        "z": -1.25
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 6
+      },
+      "scale": {
+        "x": 0.72,
+        "y": 0.4,
+        "z": 0.24
+      },
+      "material": {
+        "color": "#F59AB5",
+        "metalness": 0,
+        "roughness": 0.64
+      },
+      "visible": true
+    },
+    {
+      "id": "left-arm",
+      "name": "左短手",
+      "primitive": "sphere",
+      "position": {
+        "x": -1.65,
+        "y": 2.75,
+        "z": -0.25
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": -18
+      },
+      "scale": {
+        "x": 0.8,
+        "y": 2,
+        "z": 0.85
+      },
+      "material": {
+        "color": "#FFF3EA",
+        "metalness": 0,
+        "roughness": 0.78
+      },
+      "visible": true
+    },
+    {
+      "id": "right-arm",
+      "name": "右短手",
+      "primitive": "sphere",
+      "position": {
+        "x": 1.65,
+        "y": 2.75,
+        "z": -0.25
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 18
+      },
+      "scale": {
+        "x": 0.8,
+        "y": 2,
+        "z": 0.85
+      },
+      "material": {
+        "color": "#FFF3EA",
+        "metalness": 0,
+        "roughness": 0.78
+      },
+      "visible": true
+    },
+    {
+      "id": "left-foot",
+      "name": "左短脚",
+      "primitive": "sphere",
+      "position": {
+        "x": -0.85,
+        "y": 0.65,
+        "z": -0.55
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": -7
+      },
+      "scale": {
+        "x": 1.45,
+        "y": 0.85,
+        "z": 1.8
+      },
+      "material": {
+        "color": "#FFF3EA",
+        "metalness": 0,
+        "roughness": 0.8
+      },
+      "visible": true
+    },
+    {
+      "id": "right-foot",
+      "name": "右短脚",
+      "primitive": "sphere",
+      "position": {
+        "x": 0.85,
+        "y": 0.65,
+        "z": -0.55
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 7
+      },
+      "scale": {
+        "x": 1.45,
+        "y": 0.85,
+        "z": 1.8
+      },
+      "material": {
+        "color": "#FFF3EA",
+        "metalness": 0,
+        "roughness": 0.8
+      },
+      "visible": true
+    },
+    {
+      "id": "left-paw-pad",
+      "name": "左脚垫",
+      "primitive": "sphere",
+      "position": {
+        "x": -0.85,
+        "y": 0.58,
+        "z": -1.43
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": -7
+      },
+      "scale": {
+        "x": 0.78,
+        "y": 0.38,
+        "z": 0.3
+      },
+      "material": {
+        "color": "#F6A6BB",
+        "metalness": 0,
+        "roughness": 0.68
+      },
+      "visible": true
+    },
+    {
+      "id": "right-paw-pad",
+      "name": "右脚垫",
+      "primitive": "sphere",
+      "position": {
+        "x": 0.85,
+        "y": 0.58,
+        "z": -1.43
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 7
+      },
+      "scale": {
+        "x": 0.78,
+        "y": 0.38,
+        "z": 0.3
+      },
+      "material": {
+        "color": "#F6A6BB",
+        "metalness": 0,
+        "roughness": 0.68
+      },
+      "visible": true
+    },
+    {
+      "id": "left-bow",
+      "name": "左蝴蝶结",
+      "primitive": "sphere",
+      "position": {
+        "x": -0.55,
+        "y": 3.95,
+        "z": -1
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": -25
+      },
+      "scale": {
+        "x": 1.05,
+        "y": 0.7,
+        "z": 0.4
+      },
+      "material": {
+        "color": "#F08AAA",
+        "metalness": 0,
+        "roughness": 0.56
+      },
+      "visible": true
+    },
+    {
+      "id": "right-bow",
+      "name": "右蝴蝶结",
+      "primitive": "sphere",
+      "position": {
+        "x": 0.55,
+        "y": 3.95,
+        "z": -1
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 25
+      },
+      "scale": {
+        "x": 1.05,
+        "y": 0.7,
+        "z": 0.4
+      },
+      "material": {
+        "color": "#F08AAA",
+        "metalness": 0,
+        "roughness": 0.56
+      },
+      "visible": true
+    },
+    {
+      "id": "bow-knot",
+      "name": "蝴蝶结中心",
+      "primitive": "sphere",
+      "position": {
+        "x": 0,
+        "y": 3.95,
+        "z": -1.28
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 0.55,
+        "y": 0.55,
+        "z": 0.35
+      },
+      "material": {
+        "color": "#FFD15C",
+        "metalness": 0,
+        "roughness": 0.48
+      },
+      "visible": true
+    },
+    {
+      "id": "tail",
+      "name": "毛球尾巴",
+      "primitive": "sphere",
+      "position": {
+        "x": 1.45,
+        "y": 2.3,
+        "z": 0.9
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 1.05,
+        "y": 1.05,
+        "z": 1.05
+      },
+      "material": {
+        "color": "#FFF9F7",
+        "metalness": 0,
+        "roughness": 0.82
+      },
+      "visible": true
+    },
+    {
+      "id": "forehead-candy",
+      "name": "额头糖点",
+      "primitive": "sphere",
+      "position": {
+        "x": 0,
+        "y": 6.65,
+        "z": -1.35
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 0.42,
+        "y": 0.42,
+        "z": 0.2
+      },
+      "material": {
+        "color": "#FFD15C",
+        "metalness": 0,
+        "roughness": 0.38
+      },
+      "visible": true
+    },
+    {
+      "id": "left-brow",
+      "name": "左眉睫线",
+      "primitive": "box",
+      "position": {
+        "x": -1,
+        "y": 6.58,
+        "z": -1.48
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 12
+      },
+      "scale": {
+        "x": 0.7,
+        "y": 0.1,
+        "z": 0.08
+      },
+      "material": {
+        "color": "#49313E",
+        "metalness": 0.05,
+        "roughness": 0.22
+      },
+      "visible": true
+    },
+    {
+      "id": "right-brow",
+      "name": "右眉睫线",
+      "primitive": "box",
+      "position": {
+        "x": 1,
+        "y": 6.58,
+        "z": -1.48
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": -12
+      },
+      "scale": {
+        "x": 0.7,
+        "y": 0.1,
+        "z": 0.08
+      },
+      "material": {
+        "color": "#49313E",
+        "metalness": 0.05,
+        "roughness": 0.22
+      },
+      "visible": true
+    },
+    {
+      "id": "left-whisker-upper",
+      "name": "左上胡须",
+      "primitive": "box",
+      "position": {
+        "x": -2.05,
+        "y": 5.22,
+        "z": -1.32
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 12
+      },
+      "scale": {
+        "x": 0.95,
+        "y": 0.055,
+        "z": 0.055
+      },
+      "material": {
+        "color": "#D982A0",
+        "metalness": 0,
+        "roughness": 0.62
+      },
+      "visible": true
+    },
+    {
+      "id": "left-whisker-mid",
+      "name": "左中胡须",
+      "primitive": "box",
+      "position": {
+        "x": -2.18,
+        "y": 5.02,
+        "z": -1.42
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 1.05,
+        "y": 0.055,
+        "z": 0.055
+      },
+      "material": {
+        "color": "#D982A0",
+        "metalness": 0,
+        "roughness": 0.62
+      },
+      "visible": true
+    },
+    {
+      "id": "left-whisker-lower",
+      "name": "左下胡须",
+      "primitive": "box",
+      "position": {
+        "x": -2.05,
+        "y": 4.82,
+        "z": -1.34
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": -12
+      },
+      "scale": {
+        "x": 0.95,
+        "y": 0.055,
+        "z": 0.055
+      },
+      "material": {
+        "color": "#D982A0",
+        "metalness": 0,
+        "roughness": 0.62
+      },
+      "visible": true
+    },
+    {
+      "id": "right-whisker-upper",
+      "name": "右上胡须",
+      "primitive": "box",
+      "position": {
+        "x": 2.05,
+        "y": 5.22,
+        "z": -1.32
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": -12
+      },
+      "scale": {
+        "x": 0.95,
+        "y": 0.055,
+        "z": 0.055
+      },
+      "material": {
+        "color": "#D982A0",
+        "metalness": 0,
+        "roughness": 0.62
+      },
+      "visible": true
+    },
+    {
+      "id": "right-whisker-mid",
+      "name": "右中胡须",
+      "primitive": "box",
+      "position": {
+        "x": 2.18,
+        "y": 5.02,
+        "z": -1.42
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 1.05,
+        "y": 0.055,
+        "z": 0.055
+      },
+      "material": {
+        "color": "#D982A0",
+        "metalness": 0,
+        "roughness": 0.62
+      },
+      "visible": true
+    },
+    {
+      "id": "right-whisker-lower",
+      "name": "右下胡须",
+      "primitive": "box",
+      "position": {
+        "x": 2.05,
+        "y": 4.82,
+        "z": -1.34
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 12
+      },
+      "scale": {
+        "x": 0.95,
+        "y": 0.055,
+        "z": 0.055
+      },
+      "material": {
+        "color": "#D982A0",
+        "metalness": 0,
+        "roughness": 0.62
+      },
+      "visible": true
+    },
+    {
+      "id": "mouth-left",
+      "name": "左嘴角",
+      "primitive": "sphere",
+      "position": {
+        "x": -0.18,
+        "y": 4.67,
+        "z": -1.62
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 0.14,
+        "y": 0.16,
+        "z": 0.12
+      },
+      "material": {
+        "color": "#7A4055",
+        "metalness": 0,
+        "roughness": 0.48
+      },
+      "visible": true
+    },
+    {
+      "id": "mouth-right",
+      "name": "右嘴角",
+      "primitive": "sphere",
+      "position": {
+        "x": 0.18,
+        "y": 4.67,
+        "z": -1.62
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 0.14,
+        "y": 0.16,
+        "z": 0.12
+      },
+      "material": {
+        "color": "#7A4055",
+        "metalness": 0,
+        "roughness": 0.48
+      },
+      "visible": true
+    },
+    {
+      "id": "tooth",
+      "name": "小门牙",
+      "primitive": "sphere",
+      "position": {
+        "x": 0,
+        "y": 4.55,
+        "z": -1.62
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 0.16,
+        "y": 0.2,
+        "z": 0.1
+      },
+      "material": {
+        "color": "#FFFFFF",
+        "metalness": 0,
+        "roughness": 0.18
+      },
+      "visible": true
+    },
+    {
+      "id": "left-toe-outer",
+      "name": "左外脚趾",
+      "primitive": "sphere",
+      "position": {
+        "x": -1.17,
+        "y": 0.58,
+        "z": -1.58
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 0.18,
+        "y": 0.18,
+        "z": 0.12
+      },
+      "material": {
+        "color": "#F6A6BB",
+        "metalness": 0,
+        "roughness": 0.68
+      },
+      "visible": true
+    },
+    {
+      "id": "left-toe-center",
+      "name": "左中脚趾",
+      "primitive": "sphere",
+      "position": {
+        "x": -0.85,
+        "y": 0.52,
+        "z": -1.62
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 0.18,
+        "y": 0.18,
+        "z": 0.12
+      },
+      "material": {
+        "color": "#F6A6BB",
+        "metalness": 0,
+        "roughness": 0.68
+      },
+      "visible": true
+    },
+    {
+      "id": "left-toe-inner",
+      "name": "左内脚趾",
+      "primitive": "sphere",
+      "position": {
+        "x": -0.53,
+        "y": 0.58,
+        "z": -1.58
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 0.18,
+        "y": 0.18,
+        "z": 0.12
+      },
+      "material": {
+        "color": "#F6A6BB",
+        "metalness": 0,
+        "roughness": 0.68
+      },
+      "visible": true
+    },
+    {
+      "id": "right-toe-inner",
+      "name": "右内脚趾",
+      "primitive": "sphere",
+      "position": {
+        "x": 0.53,
+        "y": 0.58,
+        "z": -1.58
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 0.18,
+        "y": 0.18,
+        "z": 0.12
+      },
+      "material": {
+        "color": "#F6A6BB",
+        "metalness": 0,
+        "roughness": 0.68
+      },
+      "visible": true
+    },
+    {
+      "id": "right-toe-center",
+      "name": "右中脚趾",
+      "primitive": "sphere",
+      "position": {
+        "x": 0.85,
+        "y": 0.52,
+        "z": -1.62
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 0.18,
+        "y": 0.18,
+        "z": 0.12
+      },
+      "material": {
+        "color": "#F6A6BB",
+        "metalness": 0,
+        "roughness": 0.68
+      },
+      "visible": true
+    },
+    {
+      "id": "right-toe-outer",
+      "name": "右外脚趾",
+      "primitive": "sphere",
+      "position": {
+        "x": 1.17,
+        "y": 0.58,
+        "z": -1.58
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 0.18,
+        "y": 0.18,
+        "z": 0.12
+      },
+      "material": {
+        "color": "#F6A6BB",
+        "metalness": 0,
+        "roughness": 0.68
+      },
+      "visible": true
+    },
+    {
+      "id": "collar-band",
+      "name": "糖果领口",
+      "primitive": "box",
+      "position": {
+        "x": 0,
+        "y": 3.82,
+        "z": -0.78
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 1.35,
+        "y": 0.18,
+        "z": 0.38
+      },
+      "material": {
+        "color": "#F7A9BE",
+        "metalness": 0,
+        "roughness": 0.58
+      },
+      "visible": true
+    },
+    {
+      "id": "forehead-bang-left",
+      "name": "左额前刘海",
+      "primitive": "sphere",
+      "position": {
+        "x": -0.48,
+        "y": 6.95,
+        "z": -1.25
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": -12
+      },
+      "scale": {
+        "x": 0.55,
+        "y": 0.34,
+        "z": 0.18
+      },
+      "material": {
+        "color": "#F7A9BE",
+        "metalness": 0,
+        "roughness": 0.6
+      },
+      "visible": true
+    },
+    {
+      "id": "forehead-bang-right",
+      "name": "右额前刘海",
+      "primitive": "sphere",
+      "position": {
+        "x": 0.48,
+        "y": 6.95,
+        "z": -1.25
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 12
+      },
+      "scale": {
+        "x": 0.55,
+        "y": 0.34,
+        "z": 0.18
+      },
+      "material": {
+        "color": "#F7A9BE",
+        "metalness": 0,
+        "roughness": 0.6
+      },
+      "visible": true
+    },
+    {
+      "id": "forehead-bang-center",
+      "name": "中间刘海",
+      "primitive": "sphere",
+      "position": {
+        "x": 0,
+        "y": 7.05,
+        "z": -1.25
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 0.38,
+        "y": 0.45,
+        "z": 0.18
+      },
+      "material": {
+        "color": "#F7A9BE",
+        "metalness": 0,
+        "roughness": 0.6
+      },
+      "visible": true
+    },
+    {
+      "id": "sparkle-left",
+      "name": "左侧糖星",
+      "primitive": "sphere",
+      "position": {
+        "x": -2.8,
+        "y": 7.25,
+        "z": -0.25
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 0.18,
+        "y": 0.18,
+        "z": 0.18
+      },
+      "material": {
+        "color": "#FFD15C",
+        "metalness": 0,
+        "roughness": 0.38
+      },
+      "visible": true
+    },
+    {
+      "id": "sparkle-right",
+      "name": "右侧糖星",
+      "primitive": "sphere",
+      "position": {
+        "x": 2.75,
+        "y": 7,
+        "z": -0.25
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 0.22,
+        "y": 0.22,
+        "z": 0.22
+      },
+      "material": {
+        "color": "#FFD15C",
+        "metalness": 0,
+        "roughness": 0.38
+      },
+      "visible": true
+    },
+    {
+      "id": "sparkle-lower",
+      "name": "右下糖星",
+      "primitive": "sphere",
+      "position": {
+        "x": 2.55,
+        "y": 4,
+        "z": -0.95
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 0.16,
+        "y": 0.16,
+        "z": 0.16
+      },
+      "material": {
+        "color": "#F08AAA",
+        "metalness": 0,
+        "roughness": 0.48
+      },
+      "visible": true
+    }
+  ]
+}

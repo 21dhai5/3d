@@ -70,6 +70,26 @@ Codex 会先读取当前场景，再调用 `forma_ai` MCP 工具。首次写操�
 - API Key 只保留在当前进程，不写入磁盘。
 - x86、x64 和 ARM64 发布目标；MCP Server 随发布版自包含分发。
 
+## 可直接使用的角色资产
+
+仓库内的 [`assets/models/star-candy-rabbit`](assets/models/star-candy-rabbit) 是一套已固化的「星糖兔·可交付静态角色」资产，不依赖运行中的 Forma AI 内存状态。它包含可编辑的 Forma 场景源、LOD0/1/2 三个 GLB、嵌入式烘焙光照图集、预览图和完整的 [`manifest.json`](assets/models/star-candy-rabbit/manifest.json) 输入输出契约。
+
+- PBR：GLB 使用标准 glTF 2.0 metallic-roughness 材质，基础色为 sRGB，金属度和粗糙度在 0 到 1 范围内。
+- 烘焙光照：生产 GLB 内嵌 PNG 光照图集，同时写入 `FORMA_lightmap` 元数据和标准 `occlusionTexture` 兼容回退。
+- 光照贴图 UV：每个网格均包含 `TEXCOORD_1`，按 8×7 图集格子分配并保留 8% 边距，部件之间没有 UV 重叠。
+- LOD：LOD0 为 50 个部件，LOD1 为 32 个部件，LOD2 为 15 个部件；应用根据相机距离读取 manifest 中的阈值选择文件。
+
+直接使用运行时模型时加载 `star-candy-rabbit.production.glb`；需要继续通过 AI/MCP 编辑时打开 `star-candy-rabbit.scene.json`。Forma 导出新的 GLB 后，可使用下面的脚本重新生成生产 GLB、光照图集和 UV1：
+
+```powershell
+python tools\augment_glb.py `
+  assets\models\star-candy-rabbit\star-candy-rabbit.glb `
+  assets\models\star-candy-rabbit\star-candy-rabbit.production.glb `
+  assets\models\star-candy-rabbit\star-candy-rabbit.lightmap.png
+```
+
+该角色是静态组合模型，资产契约明确了当前交付边界：没有骨骼、蒙皮和动画数据。需要动画角色时，应在保持 manifest、PBR、UV 和 LOD 约定的基础上增加绑定与动画管线。
+
 当前几何核心是 `box`、`sphere`、`cylinder`、`cone` 和 `torus` 的组合，不是 Blender 或 CAD/B-Rep 内核。自由曲面、雕刻、STEP、OBJ 和 STL 尚未实现，界面和 Skills 不会把这些能力伪装成已经可用。
 
 ## 构建与运行

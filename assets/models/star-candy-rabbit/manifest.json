@@ -1,0 +1,101 @@
+{
+  "assetId": "forma.star-candy-rabbit",
+  "assetVersion": "1.0.0",
+  "displayName": "星糖兔·可交付静态角色",
+  "assetType": "static-character",
+  "license": "project-owned",
+  "coordinateSystem": {
+    "upAxis": "Y",
+    "forwardAxis": "-Z",
+    "units": "meter-like"
+  },
+  "files": {
+    "editableScene": "star-candy-rabbit.scene.json",
+    "sourceExport": "star-candy-rabbit.glb",
+    "sourceLod1Export": "star-candy-rabbit.lod1.glb",
+    "sourceLod2Export": "star-candy-rabbit.lod2.glb",
+    "runtimeModel": "star-candy-rabbit.production.glb",
+    "preview": "preview.png",
+    "lod1": "star-candy-rabbit.lod1.production.glb",
+    "lod2": "star-candy-rabbit.lod2.production.glb",
+    "bakedLightmap": "star-candy-rabbit.lightmap.png",
+    "lod1BakedLightmap": "star-candy-rabbit.lod1.lightmap.png",
+    "lod2BakedLightmap": "star-candy-rabbit.lod2.lightmap.png"
+  },
+  "rendering": {
+    "pbr": {
+      "workflow": "metallic-roughness",
+      "baseColor": "material.pbrMetallicRoughness.baseColorFactor",
+      "metallic": "material.pbrMetallicRoughness.metallicFactor",
+      "roughness": "material.pbrMetallicRoughness.roughnessFactor",
+      "colorSpace": "sRGB"
+    },
+    "bakedLighting": {
+      "enabled": true,
+      "texture": "star-candy-rabbit.lightmap.png",
+      "glbExtension": "FORMA_lightmap",
+      "texCoord": 1,
+      "fallback": "occlusionTexture",
+      "intensity": 1.0
+    },
+    "lightmapUv": {
+      "attribute": "TEXCOORD_1",
+      "atlasLayout": "8x7-per-mesh",
+      "padding": 0.08,
+      "overlapPolicy": "one-cell-per-mesh"
+    },
+    "lod": {
+      "selection": "camera-distance",
+      "levels": [
+        { "id": "lod0", "file": "star-candy-rabbit.production.glb", "maxDistanceMeters": 15, "partCount": 50 },
+        { "id": "lod1", "file": "star-candy-rabbit.lod1.production.glb", "maxDistanceMeters": 30, "partCount": 32 },
+        { "id": "lod2", "file": "star-candy-rabbit.lod2.production.glb", "maxDistanceMeters": null, "partCount": 15 }
+      ]
+    }
+  },
+  "inputs": {
+    "editableScene": {
+      "format": "FormaAI.SceneDocument.v1",
+      "requiredFields": ["version", "name", "background", "showGrid", "parts"],
+      "partFields": ["id", "name", "primitive", "position", "rotation", "scale", "material", "visible"],
+      "supportedPrimitives": ["box", "sphere", "cylinder", "cone", "torus"]
+    }
+  },
+  "outputs": {
+    "runtimeModel": {
+      "format": "glTF 2.0 binary",
+      "mimeType": "model/gltf-binary",
+      "magic": "glTF",
+      "requiredExtensions": ["FORMA_lightmap"]
+    },
+    "editableScene": {
+      "format": "Forma AI scene JSON",
+      "use": "reopen and edit in Forma AI"
+    }
+  },
+  "runtimeDependencies": {
+    "glTF": "2.0",
+    "pbr": "metallic-roughness",
+    "lightmap": "FORMA_lightmap or occlusionTexture fallback",
+    "lod": "application selects one file by camera distance",
+    "minimumWindows": "Windows 10 1809",
+    "formaEditor": "FormaAI.exe published x64 build with WebView2 Runtime"
+  },
+  "validation": {
+    "sha256": {
+      "star-candy-rabbit.production.glb": "5e19f58bc07849697efd25898547029d64a2c246f3c97d5682dc5a264a5a83e3",
+      "star-candy-rabbit.lod1.production.glb": "41e0ce52915d274e956328c828fd7781e67421c8a56f76fe5a0d0ce5432b3d51",
+      "star-candy-rabbit.lod2.production.glb": "0150db7eace90036612ed40e0e41f3bdc3b6033421f851280cfdd8e54d120137",
+      "star-candy-rabbit.scene.json": "613920b08d73956025e4d0954873e54d6233da28fc2b8481fdde6b64867270e4",
+      "star-candy-rabbit.lightmap.png": "527dae7977ce94659c412efc32f8e312b8bec59235c6ffe17c4c80675542e399"
+    },
+    "checks": [
+      "GLB header is glTF 2.0",
+      "all 50 LOD0 meshes expose TEXCOORD_1",
+      "lightmap texture is embedded in the production GLB",
+      "all visible part positions keep the lowest center above Y=0",
+      "LOD1 and LOD2 contain fewer parts than LOD0"
+    ],
+    "generator": "tools/augment_glb.py"
+  }
+}

@@ -8,3 +8,6 @@
 # WebView2 runtime profiles and generated verification artifacts
 **/*.WebView2/
 **/TestArtifacts/
+
+# CodeGraph 本地索引不属于交付源文件
+/.codegraph/
